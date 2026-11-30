@@ -61,22 +61,22 @@
 #'
 #' @format A data frame with `r nrow(UKVegTB::taxonomic_backbone)` rows and `r ncol(UKVegTB::taxonomic_backbone)` columns, the definitions of which are:
 #' \describe{
-#'   \item{TVK}{}
-#'   \item{taxon_name}{}
-#'   \item{rank}{}
-#'   \item{qualifier}{}
-#'   \item{authority}{}
-#'   \item{full_name}{}
-#'   \item{informal_group}{}
-#'   \item{Domain}{}
-#'   \item{Kingdom}{}
-#'   \item{Division}{}
-#'   \item{Phylum}{}
-#'   \item{Class}{}
-#'   \item{Order}{}
-#'   \item{Family}{}
-#'   \item{Subfamily}{}
-#'   \item{Genus}{}
+#'   \item{TVK}{The UKSI taxon version key associated with the taxon_name.}
+#'   \item{taxon_name}{The taxon name of the synonymous taxon concept associated with the recommended_taxon_name.}
+#'   \item{rank}{The taxonomic rank of the taxon.}
+#'   \item{qualifier}{The qualifier of the taxon.}
+#'   \item{authority}{The authority responsible for the description of the taxon.}
+#'   \item{full_name}{The full name of the taxon, formed from the combination of the taxon_name and qualifier.}
+#'   \item{informal_group}{The informal group of the taxon.}
+#'   \item{Domain}{The domain of the taxon.}
+#'   \item{Kingdom}{The kingdom of the taxon.}
+#'   \item{Division}{The divsion of the taxon.}
+#'   \item{Phylum}{The phylum of the taxon.}
+#'   \item{Class}{The class of the taxon.}
+#'   \item{Order}{The order of the taxon.}
+#'   \item{Family}{The family of the taxon.}
+#'   \item{Subfamily}{The subfamily of the taxon.}
+#'   \item{Genus}{The genus of the taxon.}
 #' }
 "taxonomic_backbone"
 
@@ -118,3 +118,73 @@
 #' 
 #' @references Dengler, J., Jansen, F., Chusova, O., Hüllbusch, E., Nobis, M. P., Meerbeek, K. V., Axmanová, I., Bruun, H. H., Chytrý, M., Guarino, R., Karrer, G., Moeys, K., Raus, T., Steinbauer, M. J., Tichý, L., Tyler, T., Batsatsashvili, K., Bita-Nicolae, C., Didukh, Y., … Gillet, F. (2023). Ecological Indicator Values for Europe (EIVE) 1.0. Vegetation Classification and Survey, 4, 7–29. https://doi.org/10.3897/VCS.98324
 "eive"
+
+#' A crosswalk between UKSI taxon concepts and selected alternative systems
+#' 
+#' A crosswalk between UKSI taxon concepts as present in `UKVegTB::taxa_lookup` and selected alternative systems such as: 
+#' the BSBI DDB (bsbi_);
+#' the Biological Records Centre (BRC) taxonomic database,
+#' the Countryside Survey species library (cs_), which is based on the BRC system; 
+#' the `MultiMOVE` taxonomic backbone (mm_), which is also based on the BRC system;
+#' and the `elements` taxonomic backbone (el_).
+#'
+#' Three sets of columns contain BRC names and codes (namely the 'brc_', 'cs_', and 'mm_' columns) as there are a small number of differences in the codes and names associated with the taxon concepts in the UKSI,
+#' which therefore prevent using a single set of BRC-based names and codes.
+#'
+#' Note that currently the only lichen taxa with values in the non-UKSI columns are the taxa present in the CS species library.
+#'
+#' \code{full_taxa_crosswalk} 
+#'
+#' @format A data frame with `r nrow(UKVegTB::full_taxa_crosswalk)` rows and `r ncol(UKVegTB::full_taxa_crosswalk)` columns, the definitions of which are:
+#' \describe{
+#'   \item{full_name}{The full taxon name of the synonymous taxon concepts associated with the recommended_taxon_name.}
+#'   \item{TVK}{The UKSI taxon version key associated with the full_name.}
+#'   \item{recommended_full_name}{The recommended full taxon name for the taxon concept in the full_name column.}
+#'   \item{recommended_TVK}{The UKSI taxon version key associated with the recommended_full_name.}
+#'   \item{bsbi_ddbid}{The BSBI database taxon id.}
+#'   \item{brc_informal_group}{The 'Informal' taxon group associated with the taxon concept in the recommended_full_name column.}
+#'   \item{brc_idnew}{The BRC name associated with the taxon concept in the recommended_full_name column as present in the BRC taxon register.}
+#'   \item{brc_idold}{The 'old' BRC number associated with the taxon concept in the recommended_full_name column as present in the BRC taxon register.}
+#'   \item{cs_brc_name}{The BRC name associated with the taxon concept in the recommended_full_name column as present in the Countryside Survey species library.}
+#'   \item{cs_brc_number}{The 'old' BRC number associated with the taxon concept in the recommended_full_name column as present in the Countryside Survey species library.}
+#'   \item{mm_brc_code}{The `MultiMOVE` 'old' BRC taxon code associated with the taxon concept in the recommended_full_name column as present in the `MultiMOVE::BRCtable` object.}
+#'   \item{mm_brc_taxon_name}{The `MultiMOVE` BRC taxon name associated with the taxon concept in the recommended_full_name column as present in the `MultiMOVE::BRCtable` object.}
+#'   \item{el_taxon_aggr}{The `elements` taxon name associated with the taxon concept in the recommended_full_name column as present in the `elements::ModellingTaxaLookup` object.}
+#'   \item{el_taxon_code}{The `elements` taxon code associated with the taxon concept in the recommended_full_name column as present in the `elements::ModelledTaxaCodes` and `elements::ModellingTaxaLookup` objects.}
+#' }
+#' 
+"full_taxa_crosswalk"
+
+#' A crosswalk between recommended UKSI taxon concepts and selected alternative systems
+#' 
+#' A crosswalk between recommended UKSI taxon concepts as present in `UKVegTB::taxonomic_backbone` and selected alternative systems such as: 
+#' the BSBI DDB (bsbi_);
+#' the Biological Records Centre (BRC) taxonomic database,
+#' the Countryside Survey species library (cs_), which is based on the BRC system; 
+#' the `MultiMOVE` taxonomic backbone (mm_), which is also based on the BRC system;
+#' and the `elements` taxonomic backbone (el_).
+#'
+#' Three sets of columns contain BRC names and codes as there are a small number of differences in the codes and names associated with the taxon concepts in the UKSI,
+#' which therefore prevent using a single set of BRC-based names and codes.
+#'
+#' Note that currently the only lichen taxa with values in the non-UKSI columns are the taxa present in the CS species library.
+#'
+#' \code{recommended_taxa_crosswalk} 
+#'
+#' @format A data frame with `r nrow(UKVegTB::recommended_taxa_crosswalk)` rows and `r ncol(UKVegTB::recommended_taxa_crosswalk)` columns, the definitions of which are:
+#' \describe{
+#'   \item{recommended_full_name}{Taxon names for recommended/accepted vascular plant, bryophyte and lichen taxa in the UKSI.}
+#'   \item{recommended_TVK}{The UKSI taxon version key associated with the recommended_full_name.}
+#'   \item{bsbi_ddbid}{The BSBI database taxon id.}
+#'   \item{brc_informal_group}{The 'Informal' taxon group associated with the taxon concept in the recommended_full_name column.}
+#'   \item{brc_idnew}{The BRC name associated with the taxon concept in the recommended_full_name column as present in the BRC taxon register.}
+#'   \item{brc_idold}{The 'old' BRC number associated with the taxon concept in the recommended_full_name column as present in the BRC taxon register.}
+#'   \item{cs_brc_name}{The BRC name associated with the taxon concept in the recommended_full_name column as present in the Countryside Survey species library.}
+#'   \item{cs_brc_number}{The 'old' BRC number associated with the taxon concept in the recommended_full_name column as present in the Countryside Survey species library.}
+#'   \item{mm_brc_code}{The `MultiMOVE` 'old' BRC taxon code associated with the taxon concept in the recommended_full_name column as present in the `MultiMOVE::BRCtable` object.}
+#'   \item{mm_brc_taxon_name}{The `MultiMOVE` BRC taxon name associated with the taxon concept in the recommended_full_name column as present in the `MultiMOVE::BRCtable` object.}
+#'   \item{el_taxon_aggr}{The `elements` taxon name associated with the taxon concept in the recommended_full_name column as present in the `elements::ModellingTaxaLookup` object.}
+#'   \item{el_taxon_code}{The `elements` taxon code associated with the taxon concept in the recommended_full_name column as present in the `elements::ModelledTaxaCodes` and `elements::ModellingTaxaLookup` objects.}
+#' }
+#' 
+"recommended_taxa_crosswalk"

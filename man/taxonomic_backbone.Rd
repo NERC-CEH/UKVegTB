@@ -7,22 +7,22 @@
 \format{
 A data frame with 22148 rows and 16 columns, the definitions of which are:
 \describe{
-\item{TVK}{}
-\item{taxon_name}{}
-\item{rank}{}
-\item{qualifier}{}
-\item{authority}{}
-\item{full_name}{}
-\item{informal_group}{}
-\item{Domain}{}
-\item{Kingdom}{}
-\item{Division}{}
-\item{Phylum}{}
-\item{Class}{}
-\item{Order}{}
-\item{Family}{}
-\item{Subfamily}{}
-\item{Genus}{}
+\item{TVK}{The UKSI taxon version key associated with the taxon_name.}
+\item{taxon_name}{The taxon name of the synonymous taxon concept associated with the recommended_taxon_name.}
+\item{rank}{The taxonomic rank of the taxon.}
+\item{qualifier}{The qualifier of the taxon.}
+\item{authority}{The authority responsible for the description of the taxon.}
+\item{full_name}{The full name of the taxon, formed from the combination of the taxon_name and qualifier.}
+\item{informal_group}{The informal group of the taxon.}
+\item{Domain}{The domain of the taxon.}
+\item{Kingdom}{The kingdom of the taxon.}
+\item{Division}{The divsion of the taxon.}
+\item{Phylum}{The phylum of the taxon.}
+\item{Class}{The class of the taxon.}
+\item{Order}{The order of the taxon.}
+\item{Family}{The family of the taxon.}
+\item{Subfamily}{The subfamily of the taxon.}
+\item{Genus}{The genus of the taxon.}
 }
 }
 \usage{

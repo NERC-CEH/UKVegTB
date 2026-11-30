@@ -1,3 +1,8 @@
+# UKVegTB 0.2.0 (2026-11-30)
+
+* Adding two objects: `UKVegTB::full_taxa_crosswalk` and `UKVegTB::recommended_taxa_crosswalk` containing
+  the names and codes of taxa associated with UKSI taxon concepts from other systems.
+
 # UKVegTB 0.1.9 (2026-04-15)
 
 * Adding an object which contains EIVE 1.0 values for taxa present in the UKSI `UKVegTB::eive`.
